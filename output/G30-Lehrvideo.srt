@@ -1,0 +1,168 @@
+1
+00:00:00,620 --> 00:00:02,585
+Wie wird aus Wärme eine Drehbewegung?
+
+2
+00:00:02,675 --> 00:00:05,562
+In diesem Stirlingmotor
+übernimmt Luft diese Aufgabe.
+
+3
+00:00:06,282 --> 00:00:08,487
+Der Brenner erwärmt den Erhitzer von außen.
+
+4
+00:00:08,577 --> 00:00:11,799
+Am anderen Ende gibt der Kühlblock
+Wärme an die Umgebung ab.
+
+5
+00:00:12,519 --> 00:00:14,173
+Wandert der Verdränger nach rechts,
+
+6
+00:00:14,203 --> 00:00:17,235
+strömt die Luft durch den schmalen
+Ringspalt zur heißen Seite.
+
+7
+00:00:17,955 --> 00:00:20,415
+Dort erwärmt sich die Luft
+und der Druck steigt.
+
+8
+00:00:20,505 --> 00:00:22,057
+Über einen Kanal wirkt dieser Druck
+
+9
+00:00:22,087 --> 00:00:24,393
+auf den Arbeitskolben und
+schiebt ihn nach rechts.
+
+10
+00:00:25,113 --> 00:00:27,952
+Jetzt schiebt der Verdränger
+die Luft zurück zur kalten Seite.
+
+11
+00:00:28,042 --> 00:00:31,535
+Sie kühlt ab, der Druck sinkt
+und der Kolben kann sie leichter verdichten.
+
+12
+00:00:32,255 --> 00:00:34,735
+Über das Pleuel dreht
+der Arbeitskolben die Kurbel.
+
+13
+00:00:34,825 --> 00:00:38,494
+Das Schwungrad speichert Energie
+und trägt den Antrieb über die Totpunkte.
+
+14
+00:00:39,214 --> 00:00:42,330
+Zur Montage alle Teile reinigen
+und trocken zusammenstecken.
+
+15
+00:00:42,420 --> 00:00:44,991
+Dann Stopfen und Buchsen
+im Kühlblock einkleben.
+
+16
+00:00:45,021 --> 00:00:46,808
+Der Luftkanal muss frei bleiben.
+
+17
+00:00:47,528 --> 00:00:49,984
+Nach dem Aushärten
+die Buchsen auf Endmaß bringen.
+
+18
+00:00:50,074 --> 00:00:51,892
+Den Graphitkolben trocken einpassen.
+
+19
+00:00:51,922 --> 00:00:55,053
+Bei geschlossenem Kanal soll er
+deutlich langsamer absinken.
+
+20
+00:00:55,773 --> 00:00:58,908
+Die Stange des verschweißten
+Verdrängers von links einführen
+
+21
+00:00:58,938 --> 00:01:00,521
+und den Gabelkopf befestigen.
+
+22
+00:01:00,611 --> 00:01:04,453
+Den Erhitzer zentrieren, am Flansch
+abdichten und über Kreuz festziehen.
+
+23
+00:01:05,173 --> 00:01:07,758
+Beide Pleuel mit ihren Bolzen
+montieren und sichern.
+
+24
+00:01:07,848 --> 00:01:09,605
+Nach dem Aushärten den Arbeitskolben
+
+25
+00:01:09,635 --> 00:01:11,967
+mit der geschlossenen Seite
+voran einschieben.
+
+26
+00:01:12,687 --> 00:01:15,867
+Das Schwungrad mittig
+auf der Welle befestigen und auswuchten.
+
+27
+00:01:15,957 --> 00:01:19,996
+Lagerböcke und Distanzringe aufschieben.
+Die Lagersitze zeigen nach außen.
+
+28
+00:01:20,716 --> 00:01:23,808
+Von vorn gesehen zeigt
+der hintere Kurbelzapfen nach rechts,
+
+29
+00:01:23,838 --> 00:01:25,034
+der vordere nach oben.
+
+30
+00:01:25,124 --> 00:01:27,701
+So eilt der Verdränger
+um neunzig Grad voraus.
+
+31
+00:01:28,421 --> 00:01:31,193
+Block und Lagerböcke
+mit trockenen Zapfen ausrichten
+
+32
+00:01:31,223 --> 00:01:32,785
+und von unten festschrauben.
+
+33
+00:01:32,875 --> 00:01:36,032
+Erst dann die Zapfen sichern.
+Die Pleuel müssen frei schwenken.
+
+34
+00:01:36,752 --> 00:01:39,543
+Zum Schluss das Rad ohne Brenner
+langsam von Hand drehen.
+
+35
+00:01:39,633 --> 00:01:41,617
+Es darf nichts klemmen oder schleifen.
+
+36
+00:01:41,707 --> 00:01:44,111
+Für den Heißbetrieb fehlt noch die Freigabe.
+

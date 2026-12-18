@@ -2,6 +2,8 @@
 
 [Startseite](output/Start.html) · [Komplettpaket](G30-Bauvorlage.zip) · [Offline-WebViewer](output/WebViewer.html)
 
+Die [Funktionsdemo](output/WebViewer.html#demo) zeigt den Kurbeltrieb in Zeitlupe. Im Schnitt lassen sich Verdränger, Arbeitskolben und die Lufträume bei jedem Kurbelwinkel betrachten. Die Demo läuft vollständig offline.
+
 Zum Betrachten und Fertigen genügt der entpackte Inhalt der ZIP-Datei. Version A ist ein digital geprüfter Prototyp. Die Betriebsgrenzen des Brenners und der 15-Minuten-Lauf sind offen. [Prüfbericht](output/Pruefbericht.md) und [Brennerhinweise](output/Brenner.md) lesen.
 
 ## Erzeugung unter Windows

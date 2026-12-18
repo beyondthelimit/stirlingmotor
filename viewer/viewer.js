@@ -1,6 +1,8 @@
 'use strict';
 const $=s=>document.querySelector(s), id=s=>$('#'+s);
 const icons={
+ play:'M6 3L20 12L6 21Z',pause:'M7 5V19M17 5V19',
+ cut:'M3 9V20H21V9M2 9H22M3 5V4H7M10 4H14M17 4H21V5M3 15L9 9M6 20L17 9M14 20L21 13',
  list:'M8 5H21M8 12H21M8 19H21M3 5H4M3 12H4M3 19H4',
  reset:'M3 3V9H9 M3.5 9A9 9 0 1 1 3.5 15',
  help:'M22 12A10 10 0 1 1 2 12A10 10 0 1 1 22 12M9 9A3 3 0 1 1 14 11L12 13V14M12 17V17.3',
@@ -23,7 +25,8 @@ const canvas=$('canvas'), ctx=canvas.getContext('2d');
 const small=matchMedia('(max-width:850px)');
 const groups=new Map();
 const pi=Math.PI;
-const presets={start:[.55,.38],rear:[pi-.55,.38],front:[0,0],back:[pi,0],left:[-pi/2,0],right:[pi/2,0],top:[0,pi/2],bottom:[0,-pi/2]};
+const presets={start:[.55,.38],mechanism:[.36,1.02],rear:[pi-.55,.38],front:[0,0],back:[pi,0],left:[-pi/2,0],right:[pi/2,0],top:[0,pi/2],bottom:[0,-pi/2]};
+/*MOTION*/
 let yaw,pitch,scale=1,center=[0,0,0],panX=0,panY=0,moving=false,selection=null,ready=false;
 let right,up,depth,frame=0,timer;
 let W,H,dpr,zbuf,ids,buffer;
@@ -55,7 +58,8 @@ function fit(){
      minY=Math.min(minY,y);maxY=Math.max(maxY,y);
    }
  }
- const h=canvas.clientHeight, t=h<500?52:selection?129:78, btm=h<500?56:111;
+ const h=canvas.clientHeight, compact=demoActive&&window.innerHeight<=520;
+ const t=compact?12:h<500?52:selection?129:78, btm=compact?12:demoActive?56:h<500?56:111;
  scale=.9*Math.min(canvas.clientWidth/(maxX-minX||1),Math.max(h*.4,h-t-btm)/(maxY-minY||1));
  panX=-(maxX+minX)*scale/2;
  panY=(maxY+minY)*scale/2+(t-btm)/2;
@@ -69,6 +73,7 @@ function zoom(f,x=0,y=0){
 function draw(fast=false){
  if(!ready)return;
  clearTimeout(timer);
+ if(playing)return;
  cancelAnimationFrame(frame);
  frame=requestAnimationFrame(()=>render(fast));
  if(fast)timer=setTimeout(()=>draw(),145);
@@ -116,8 +121,10 @@ function render(fast){
    const [r,g,b]=highlight?[255,150,48]:p.rgb;
    for(let i=0;i<f.length;i+=3)triangle(vp,f[i]*5,f[i+1]*5,f[i+2]*5,index+1,r,g,b);
  }
+ if(demoActive)drawAir(s,ox,oy);
  if(!fast)shade(s);
  ctx.putImageData(buffer,0,0);
+ if(demoActive&&!selection&&id('view').value==='mechanism'&&ch>300)labelMechanism(s,ox,oy);
  widgets();
 }
 function triangle(v,a,b,c,index,r,g,blue){
@@ -152,7 +159,7 @@ function triangle(v,a,b,c,index,r,g,blue){
  }
 }
 // Parallel light rays sampled from the sky. Each texel stores the highest
-// visible surface along the ray. Recompute only on visibility changes.
+// visible surface along the ray. Motion and section changes invalidate the maps.
 const N=900;
 let lightMaps=[], lit='';
 function lighting(){
@@ -261,7 +268,8 @@ function refresh(){
    g.eye.setAttribute('aria-label',g.eye.title);
    g.item.setAttribute('aria-pressed',g===selection);
  }
- id('summary').textContent=count+' von '+parts.length+' Teilen sichtbar';
+ const clipped=demoActive?sections.filter(s=>s.part.group.show&&!s.part.f.length).length:0;
+ id('summary').textContent=(count-clipped)+' von '+parts.length+' Teilen sichtbar';
  id('selection').hidden=!selection;
  id('boot').hidden=count>0;
  id('boot').textContent='Alle Teile ausgeblendet. Mit R die Ansicht zurücksetzen.';
@@ -317,6 +325,7 @@ function all(){
  if(small.matches)setPanel(false);
 }
 function reset(){
+ if(demoActive)endDemo();
  all();setMode(false);setView('start');id('list').scrollTop=0;
 }
 function events(){
@@ -325,9 +334,10 @@ function events(){
  id('fit').onclick=fit;id('plus').onclick=()=>zoom(1.3);id('minus').onclick=()=>zoom(1/1.3);
  id('spin').onclick=()=>setMode(false);id('pan').onclick=()=>setMode(true);
  id('query').oninput=filter;id('panel').onclick=()=>setPanel($('aside').hidden);
- id('screen').onclick=()=>setPanel(false);id('help').onclick=()=>$('dialog').showModal();id('close').onclick=()=>$('dialog').close();
+ id('screen').onclick=()=>setPanel(false);id('help').onclick=()=>{if(playing)setPlaying(false);$('dialog').showModal()};id('close').onclick=()=>$('dialog').close();
  id('solo').onclick=()=>{
    if(!selection)return;
+   if(playing)setPlaying(false);
    for(const g of groups.values())g.show=g===selection;
    refresh();fit();
  };
@@ -402,5 +412,6 @@ async function start(){
  }
  if(i!==bytes.byteLength)throw Error('Netzdaten unvollständig');
  createList();setPanel(!small.matches);events();ready=true;reset();
+ if(hasMotor)setupDemo();
 }
 start().catch(e=>{console.error(e);id('boot').textContent='Modell nicht geladen. Bitte mit einem aktuellen Browser öffnen.'});

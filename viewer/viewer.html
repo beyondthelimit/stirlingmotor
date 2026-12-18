@@ -52,7 +52,8 @@ input:focus-visible{outline:none}
 .eye{color:var(--muted);flex-shrink:0}
 .row.active .name{font-weight:650}
 #summary{padding:13px 17px;border-top:1px solid var(--rule);font-size:12px;color:var(--muted)}
-section{position:relative;overflow:hidden;flex:1;background:radial-gradient(ellipse at 45% 45%,#fff 0%,#e8eff1 78%,#e0e9ed)}
+section{display:flex;flex-direction:column;min-width:0;flex:1}
+.stage{position:relative;overflow:hidden;flex:1;background:radial-gradient(ellipse at 45% 45%,#fff 0%,#e8eff1 78%,#e0e9ed)}
 canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
 canvas.move{cursor:move}
 canvas:active{cursor:grabbing}
@@ -74,6 +75,30 @@ dialog::backdrop{background:#1e303661}
 dialog .line{padding:0}
 dt{font-weight:650;margin-top:14px}
 dd{margin:3px 0;color:var(--muted);line-height:1.5}
+#demo{padding:0 14px}
+#demo[aria-pressed=true]{color:var(--accent);background:var(--pale)}
+#demoShort{display:none}
+.demo footer{display:none}
+.demo #zoom{bottom:14px;left:auto;right:16px;transform:none}
+.demo #scale{bottom:19px}
+#transport{background:white;border-top:1px solid #ccd9dd;padding:14px clamp(14px,3vw,42px) 18px}
+.controls,.explain{display:flex;align-items:center;gap:14px;max-width:980px;margin:auto}
+.explain{margin-bottom:12px}
+#phase{font-weight:650;font-size:16px}
+#description{font-size:13px;color:var(--muted);line-height:1.4;margin-top:3px}
+#cut{border:1px solid var(--rule);white-space:nowrap}
+#legend{position:absolute;bottom:15px;left:50%;transform:translateX(-50%);display:flex;gap:14px;font-size:12px;color:var(--muted)}
+#legend span{display:flex;align-items:center;gap:6px}
+#legend i{width:10px;height:10px;border-radius:50%}
+#legend .hot{background:#ff713d}#legend .cold{background:#309de3}
+#play{border-radius:50%;width:42px;height:42px;flex-shrink:0}
+#angle{width:4ch;text-align:right;font-size:16px;font-weight:650;font-variant-numeric:tabular-nums}
+.track{flex:1;min-width:0}
+#crank{display:block;cursor:pointer;margin:0;padding:0;accent-color:var(--accent);height:22px}
+#crank:focus-visible{outline:2px solid var(--accent)}
+.ticks{display:flex;justify-content:space-between;margin:0 7px;font-size:11px;color:var(--muted)}
+.ticks span{width:0;display:flex;justify-content:center}
+#speed{border:1px solid var(--rule);margin-left:6px;padding:0 6px}
 [hidden]{display:none!important}
 @media(max-width:1130px){footer .extra{display:none}#scale{bottom:109px}}
 @media(max-width:850px){
@@ -82,6 +107,7 @@ aside{position:absolute;inset:var(--head) auto 0 0;z-index:3;box-shadow:12px 0 2
 header{gap:4px;padding:0 10px}
 header .caption{display:none}
 }
+@media(max-width:1050px){#description{min-height:2.8em}}
 @media(max-width:610px){
 :root{--head:64px}
 h1{font-size:15px;letter-spacing:-.3px}.sub{font-size:11px}.logo{width:30px}
@@ -90,14 +116,39 @@ h1{font-size:15px;letter-spacing:-.3px}.sub{font-size:11px}.logo{width:30px}
 footer{font-size:11px;justify-content:center}footer span:not(:last-child){display:none}
 #selection{top:89px}#selection .caption{display:none}
 #spec{display:none}
+#demo{padding:0 8px;gap:4px}#demoLong{display:none}#demoShort{display:inline}
+header #panel,header #reset{width:32px;padding:0}
+.controls,.explain{gap:9px}
+#transport{padding:10px 12px 14px}
+#description{min-height:4.2em;font-size:12px}
+#phase{font-size:14px}
+#cut{padding:0 7px;gap:4px;font-size:12px}
+#speed{padding:0 2px}
+.ticks span:nth-child(even){visibility:hidden}
+.demo #zoom{right:9px;bottom:9px}
+#legend{left:14px;transform:none;bottom:18px;gap:9px}
+.demo #scale{display:none}
 }
+@media(max-width:410px){header .logo{display:none}}
+@media(max-width:365px){#demo svg{display:none}header .sub{display:none}}
 @media(max-height:500px){footer,#scale,#cube{display:none}#zoom{bottom:8px}#selection{top:68px}}
+@media(max-height:520px){
+:root{--head:48px}
+header .sub,.ticks,.demo #zoom,.demo #scale{display:none}
+#transport{padding:5px 12px}
+.explain{margin-bottom:2px}
+#phase,#description{display:inline;font-size:12px;margin-right:5px}
+.explain .grow{min-height:34px}
+#legend{display:none}
+#play{height:36px;width:36px}
+}
 </style>
 <body>
 <header>
 <svg class="logo" width="40" height="40" viewBox="-20 -20 40 40" aria-hidden="true">
 <circle r="19" fill="#007666"/><g fill="none" stroke="#fff"><circle r="13.5" stroke-width="1.7"/><circle r="4" stroke-width="2"/><path id="spoke" d="M4,0 Q11,0 12,6" stroke-width="2.1"/><use href="#spoke" transform="rotate(60)"/><use href="#spoke" transform="rotate(120)"/><use href="#spoke" transform="rotate(180)"/><use href="#spoke" transform="rotate(240)"/><use href="#spoke" transform="rotate(300)"/></g></svg>
 <div class="grow"><h1>Gamma-Stirlingmotor</h1><p class="sub">G 30 &nbsp; / &nbsp; 3D-Baugruppe</p></div>
+<button id="demo" class="primary" data-i="play" aria-pressed="false" aria-controls="transport" hidden><span id="demoLong">Funktionsdemo</span><span id="demoShort">Demo</span></button>
 <button id="panel" data-i="list" aria-pressed="true" title="Teileliste umschalten"><span class="caption">Teileliste</span></button>
 <button id="reset" data-i="reset" title="Ausgangsansicht wiederherstellen (R)" class="border"><span class="caption">Zurücksetzen</span></button>
 <button id="help" class="icon" data-i="help" title="Bedienung"></button>
@@ -112,10 +163,12 @@ footer{font-size:11px;justify-content:center}footer span:not(:last-child){displa
 <div id="summary"></div>
 </aside>
 <section>
+<div class="stage">
 <canvas aria-label="3D-Ansicht der Baugruppe"></canvas>
 <div id="boot">Geometrie wird geladen … <noscript>Bitte JavaScript aktivieren.</noscript></div>
 <div id="views" class="tools">
 <select id="view" aria-label="Blickrichtung">
+<option value="mechanism" hidden>Kurbeltrieb</option>
 <option value="start">Schräg vorn</option><option value="rear">Schräg hinten</option><option value="front">Vorne</option><option value="back">Hinten</option><option value="left">Links</option><option value="right">Rechts</option><option value="top">Oben</option><option value="bottom">Unten</option><option hidden value="free">Frei gedreht</option>
 </select>
 <div class="vr"></div>
@@ -130,17 +183,37 @@ footer{font-size:11px;justify-content:center}footer span:not(:last-child){displa
 <button id="deselect" data-i="x" class="icon" title="Auswahl aufheben (Esc)"></button>
 </div>
 <div id="scale"><span id="unit"></span><div id="bar"></div></div>
+<div id="legend" hidden><span><i class="hot"></i>heiß</span><span><i class="cold"></i>kalt</span></div>
 <div id="zoom" class="tools">
 <button id="minus" data-i="minus" class="icon" title="Verkleinern (−)"></button>
 <button id="fit" data-i="focus" title="Sichtbare Teile einpassen (F)">Einpassen</button>
 <button id="plus" data-i="plus" class="icon" title="Vergrößern (+)"></button>
 </div>
 <footer><span><b>Ziehen</b> <span id="mode">dreht</span></span><span><b>Rechts ziehen</b> verschiebt</span><span class="extra"><b>Mausrad</b> zoomt</span><span class="grow"></span><span id="info"></span></footer>
+</div>
+<div id="transport" hidden>
+<div class="explain">
+<div class="grow"><h2 id="phase"></h2><p id="description"></p></div>
+<button id="cut" aria-pressed="true" data-i="cut" title="Schnitt durch Kühlblock, Erhitzer und Laufbuchse">Schnitt</button>
+</div>
+<div class="controls">
+<button class="primary" id="play"></button>
+<output id="angle" for="crank" aria-live="off"></output>
+<div class="track">
+<input type="range" min="0" max="360" value="0" id="crank" aria-label="Kurbelwinkel in Grad">
+<div class="ticks" aria-hidden="true"><span>0°</span><span>90°</span><span>180°</span><span>270°</span><span>360°</span></div>
+</div>
+<select id="speed" aria-label="Demotempo" title="Demotempo">
+<option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option>
+</select>
+</div>
+</div>
 </section>
 </main>
 <dialog>
 <div class="line"><h2 class="grow">Bedienung</h2><button class="icon" data-i="x" id="close" title="Schließen"></button></div>
 <dl>
+<dt id="demoHelp" hidden>Funktionsdemo</dt><dd hidden>Im Schnitt siehst du beide Kolbenbewegungen. Der Verdränger eilt dem Arbeitskolben um 90° voraus. Orange und Blau kennzeichnen die heißen und kalten Lufträume schematisch. Ziehe den Winkelregler, um die Bewegung anzuhalten und die Kurbel zu verstellen. Bei 1× dauert ein Umlauf 12 Sekunden. Die Texte erklären die überlappenden Vorgänge vereinfacht. Die Demo zeigt die Mechanik in Zeitlupe und liefert keine Betriebswerte.</dd>
 <dt>Ansicht bewegen</dt><dd>Ziehen dreht das Modell. Rechts ziehen oder Umschalt + Ziehen verschiebt es. Das Mausrad zoomt am Zeiger. Auf dem Touchscreen mit zwei Fingern zoomen und verschieben.</dd>
 <dt>Teile untersuchen</dt><dd>Ein Klick im Modell oder auf den Namen markiert alle Exemplare der Position. I isoliert sie, H blendet sie aus. Esc hebt die Auswahl auf. Die Augensymbole schalten die Sichtbarkeit um.</dd>
 <dt>Zur Übersicht zurückkehren</dt><dd>F passt alle sichtbaren Teile ein. „Alle zeigen“ behält die Blickrichtung bei. R stellt die Ausgangsansicht wieder her.</dd>

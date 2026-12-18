@@ -4,6 +4,73 @@ try{chromium=require('playwright').chromium}catch{chromium=require(path.join(pat
 const file=(...a)=>path.join(__dirname,...a);
 const demo=process.argv.includes('--demo'),url=pathToFileURL(demo?file('../tmp/viewer-demo.html'):file('../output/WebViewer.html')).href;
 const src=demo?require('./sample.cjs'):require('../tmp/model.json');
+async function checkMotor(page,shot){
+ await page.click('#demo');
+ await page.waitForFunction(()=>playing&&angle>1);
+ await page.click('#play');
+ const stopped=await page.evaluate(()=>angle);
+ await page.selectOption('#speed','2');
+ assert(await page.evaluate(()=>!playing&&cutActive&&id('view').value==='mechanism'));
+ assert.equal(await page.evaluate(()=>angle),stopped);
+ const reference=require('node:fs').readFileSync(file('../output/Bewegung.csv'),'utf8')
+   .trim().split(/\r?\n/).slice(1).filter((_,n)=>n%225===0||n===367).map(row=>row.split(';').map(Number));
+ // Compare actual transformed meshes to the CAD sweep, including the two
+ // crank pins and the ends of the connecting rods at intermediate angles.
+ const error=await page.evaluate(rows=>{
+   let max=0;
+   const check=(x,y)=>{max=Math.max(max,Math.abs(x-y))};
+   for(const [a,left,right,d,face,w,dx,dz,wx,wz,bd,bw] of rows){
+     setAngle(a);
+     for(const {part:p,base} of drives){
+       const [x,y,z,X,Y,Z]=p.bounds;
+       if(p.id==='04')check(x,left);
+       if(p.id==='05')check(X,right);
+       if(p.id==='10')check(x,face);
+       if(p.id==='13')check((x+X)/2,d);
+       if(p.id==='14')check((x+X)/2,w);
+       if(p.id==='21'){
+         check((x+X)/2,y<0?dx:wx);check((z+Z)/2,y<0?dz:wz);
+       }
+       if(p.id==='11'||p.id==='12'){
+         const b=(p.id==='11'?bd:bw)*Math.PI/180;
+         const min=Math.min(...Array.from({length:p.v.length/3},(_,j)=>
+           (p.v[3*j]-(p.id==='11'?d:w))*Math.cos(b)+(p.v[3*j+2]-80)*Math.sin(b)));
+         check(min,-3.5);
+       }
+       if(a===360&&(!p.v.every((v,i)=>v===base.v[i])||!p.norm.every((v,i)=>v===base.norm[i])))throw Error('Nullstellung');
+     }
+   }
+   return max;
+ },reference);
+ console.log('Abweichung zur Bewegungstabelle (mm)',error);
+ assert(error<.003);
+ await page.locator('#crank').press('Home');
+ for(const [deg,phase] of [[0,'Abkühlen'],[90,'Verdichten'],[180,'Erwärmen'],[270,'Expandieren']]){
+   await page.locator('#crank').fill(String(deg));
+   assert.equal(await page.innerText('#phase'),phase);
+ }
+ await shot('schnitt');
+ assert(await page.isVisible('#legend'));
+ await page.click('#cut');
+ assert(await page.evaluate(()=>!cutActive&&sections.every(s=>s.part.v===s.full.v)));
+ await page.click('#play');
+ await page.waitForFunction(()=>angle>275);
+ await page.locator('#crank').press('Home');
+ assert(await page.evaluate(()=>!playing&&angle===0));
+ await page.click('#demo');
+ assert(await page.evaluate(()=>!demoActive&&id('view').value==='start'&&id('transport').hidden));
+ await page.emulateMedia({reducedMotion:'reduce'});
+ await page.goto(url+'#demo');
+ await page.reload();
+ await page.waitForSelector('#transport');
+ assert(await page.evaluate(()=>!playing&&angle===0&&cutActive));
+ await page.setViewportSize({width:390,height:810});
+ await shot('mobil');
+ assert(await page.evaluate(()=>document.body.scrollWidth===innerWidth&&canvas.clientHeight>300));
+ await page.click('#play');await page.click('#reset');
+ assert(await page.evaluate(()=>!demoActive&&!playing&&!cutActive&&angle===0));
+ await page.setViewportSize({width:1366,height:810});
+}
 (async()=>{
  const b=await chromium.launch({channel:process.argv.includes('--edge')?'msedge':'chrome',headless:true});
  try{
@@ -60,6 +127,8 @@ const src=demo?require('./sample.cjs'):require('../tmp/model.json');
  assert.equal(await page.evaluate(()=>scale),first.scale);
  await page.fill('#query',src[0].name);assert(await page.locator('.row:visible').count()>=1);
  await page.fill('#query','');
+ if(!demo)await checkMotor(page,shot);
+ else assert(await page.isHidden('#demo'));
  await page.setViewportSize({width:390,height:810});await shot(4);
  await page.click('#panel');await page.locator('.item').first().click();await shot(5);
  assert(await page.evaluate(()=>!!selection&&$('aside').hidden));

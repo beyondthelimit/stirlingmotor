@@ -7,6 +7,20 @@ WebViewer lokal öffnen
    Die HTML-Datei enthält die vollständige Geometrie. Sie braucht weder
    Internetzugang noch Server, CAD-Programm oder zusätzliche Dateien.
 
+Funktionsdemo
+  Oben „Funktionsdemo“ wählen, auf schmalen Bildschirmen „Demo“.
+  Der Schnitt zeigt den Verdränger und den Arbeitskolben. Der Verdränger
+  eilt um 90° voraus. Orange markiert den heißen Luftraum, Blau den kalten
+  Luftraum und den Verbindungskanal. „Schnitt“ schaltet zur Außenansicht.
+  Unter „Kurbeltrieb“ im Ansichtsmenü erscheinen wieder die Beschriftungen.
+
+  Mit Pause und Abspielen den Lauf steuern. Bei 1× dauert ein Umlauf
+  12 Sekunden. Den Regler ziehen, um anzuhalten und die Kurbel von 0° bis
+  360° einzustellen. Bei reduzierter Bewegung im System startet die Demo
+  pausiert. „Demo beenden“ stellt die vorherige Teileauswahl wieder her.
+  Die Texte erläutern die überlappenden Vorgänge vereinfacht. Tempo und
+  Farben sind schematisch und geben keine gemessenen Betriebswerte an.
+
 Bedienung
   Ziehen mit links         Modell drehen
   Ziehen mit rechts        Modell verschieben (auch Umschalt + Ziehen)

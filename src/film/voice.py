@@ -3,7 +3,7 @@ import numpy as np,json,wave
 from piper_tts import PiperVoice,SynthesisConfig
 folder=Path('tmp/film')
 script=[
-["Wie wird aus Wärme eine Drehbewegung?","Beim Gamma-Stirlingmotor G 30 übernimmt Luft diese Aufgabe."],
+["Wie wird aus Wärme eine Drehbewegung?","In diesem Stirlingmotor übernimmt Luft diese Aufgabe."],
 ["Der Brenner erwärmt den Erhitzer von außen.","Am anderen Ende gibt der Kühlblock Wärme an die Umgebung ab."],
 ["Wandert der Verdränger nach rechts, strömt die Luft durch den schmalen Ringspalt zur heißen Seite."],
 ["Dort erwärmt sich die Luft und der Druck steigt.","Über einen Kanal wirkt dieser Druck auf den Arbeitskolben und schiebt ihn nach rechts."],
@@ -29,7 +29,8 @@ if __name__=='__main__':
   ts.append(now());gap(.38 if i else .62)
   for j,words in enumerate(scene):
    spoken=words.replace('G 30','Ge dreißig').replace('Gamma-Stirlingmotor','Gamma Stirling Motor')
-   file=folder/f'{i}-{j}.npy'
+   import hashlib
+   file=folder/(hashlib.sha1(spoken.encode()).hexdigest()+'.npy')
    if not file.exists():
     x=np.concatenate([c.audio_float_array for c in voice.synthesize(spoken,syn_config=cfg)])
     idx=np.where(abs(x)>.006)[0];x=x[max(0,idx[0]-1300):idx[-1]+2600]

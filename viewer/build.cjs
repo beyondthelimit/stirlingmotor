@@ -50,6 +50,7 @@ for(const m of parts){
 const data=gzipSync(Buffer.concat(payload),{level:6}).toString('base64');
 const html=fs.readFileSync(file('viewer.html'),'utf8')
  .replace('/*JS*/',()=>fs.readFileSync(file('viewer.js'),'utf8'))
+ .replace('/*MOTION*/',()=>fs.readFileSync(file('motion.js'),'utf8').replace('/*MOTOR*/',String(!demo)))
  .replace('/*META*/',()=>JSON.stringify(meta).replace(/</g,'\\u003c'))
  .replace('/*DATA*/',()=>data);
 const out=demo?file('../tmp/viewer-demo.html'):file('../output/WebViewer.html');
