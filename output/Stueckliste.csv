@@ -1,0 +1,28 @@
+﻿Pos.;Stk.;Bezeichnung;Werkstoff / Ausführung;Zuordnung
+01;1;Grundplatte;EN AW-6082 T6;Brennertasche und acht versenkte Schrauben
+02;1;Kühlblock;EN AW-6082 T6;15 Kühlnuten, gemeinsamer Luftkanal
+03;1;Erhitzer;1.4841;Topf mit Anschlussflansch, Wand 0,5
+04;1;Verdrängertopf;1.4301;Nahtloser Becher, Wand 0,2
+05;1;Verdrängerdeckel;1.4301;Druckausgleich Ø0,15 offen halten
+06;1;Verdrängerstange;1.4301, kaltgezogen;Polierte Gleitfläche Ø4
+07;1;Führungsbuchse;CuSn12;Endmaß nach Fügen mit 02 herstellen
+08;1;Gabelkopf;EN AW-6082 T6;Gabel für 11 und Bolzen 13
+09;1;Laufbuchse;CuZn39Pb3;Nach Einbau auf Ø16 fertigläppen
+10;1;Arbeitskolben;Feinkorngraphit, dicht;Passpaar mit 09 kennzeichnen
+11;1;Verdrängerpleuel;CuZn39Pb3;Achsabstand 62
+12;1;Arbeitspleuel;CuZn39Pb3;Achsabstand 80
+13;1;Gabelbolzen;1.4034, gehärtet;Ø3 × 11
+14;1;Kolbenbolzen;1.4034, gehärtet;Ø3 × 15
+15;2;Lagerbock;EN AW-6082 T6;Lagersitze nach außen
+16;1;Schwungrad;EN AW-6082 T6;Ø112, sechs Fenster
+17;1;Hauptwelle;1.0503, geschliffen;Ø6 × 63, mit 32 selektieren
+18;2;Distanzring;CuZn39Pb3;Ø9 / 6,1 × 1,70
+19;1;Verdrängerkurbel;EN AW-6082 T6;Radius 9, vorn
+20;1;Arbeitskurbel;EN AW-6082 T6;Radius 6, hinten
+21;2;Kurbelzapfen;1.4034, gehärtet;Kopf Ø6, Gleitstelle Ø3
+22;1;Kanalstopfen;CuZn39Pb3;Verschluss Querbohrung
+31;1;Böhm HB-SPIRI-1;silber, mit Runddocht;Ø30 × 34, Docht als Hüllmaß zusätzlich 5
+32;2;Rillenkugellager 626 offen;Wälzlagerstahl 6×19×6;Normalspiel CN, offen, leicht geölt
+33;8;ISO 4762 M4×16;A2-70;Block und Böcke von unten
+34;4;ISO 4762 M3×12;A2-70;Erhitzer am Block
+35;2;ISO 4026 M3×12;45H, blank;Klemmung der Kurbeln auf 17

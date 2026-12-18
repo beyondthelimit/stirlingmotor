@@ -1,0 +1,27 @@
+G 30 · Gamma-Stirlingmotor
+WebViewer lokal öffnen
+
+1. Falls als ZIP erhalten, den Ordner entpacken.
+2. WebViewer.html doppelklicken oder in ein Fenster eines aktuellen Browsers
+   ziehen, z. B. Chrome oder Edge. JavaScript muss aktiviert sein.
+   Die HTML-Datei enthält die vollständige Geometrie. Sie braucht weder
+   Internetzugang noch Server, CAD-Programm oder zusätzliche Dateien.
+
+Bedienung
+  Ziehen mit links         Modell drehen
+  Ziehen mit rechts        Modell verschieben (auch Umschalt + Ziehen)
+  Mausrad oder + / −       Vergrößern und verkleinern
+  Ein bzw. zwei Finger     Drehen bzw. zoomen und verschieben
+  Menü oben links          Blickrichtung wählen
+  F                        Sichtbare Teile einpassen
+  R oder Zurücksetzen      Gesamte Baugruppe in der Ausgangsansicht
+
+Ein Teil im Modell oder in der Liste anklicken. Alle Exemplare der Position
+werden orange markiert. I isoliert die Auswahl, H blendet sie aus. Esc hebt
+die Markierung auf. Das Auge schaltet die Sichtbarkeit einer Position um.
+„Alle zeigen“ stellt den Umfang wieder her und behält die Blickrichtung bei.
+
+Die Ansicht ist orthografisch. Außenmaße beziehen sich auf die gezeigte
+Kurbelstellung. Das Dreiecksnetz dient zur Orientierung. Für Fertigungsmaße
+und Toleranzen gelten die Zeichnungen und die STEP-Geometrie.
+

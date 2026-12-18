@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="de">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>G 30 · Gamma-Stirlingmotor</title>
+<style>
+*{box-sizing:border-box}
+:root{--accent:#007666;--ink:#172e35;--muted:#526974;--rule:#d8e1e3;--pale:#def1eb;--paper:#fbfcfc;--head:72px}
+body{margin:0;height:100dvh;color:var(--ink);font:14px "Segoe UI",system-ui,sans-serif;overflow:hidden;background:var(--paper)}
+header,.line,button,.tools,.chip,.label,.control,.row,footer{display:flex;align-items:center}
+header{height:var(--head);gap:10px;padding:0 20px;border-bottom:1px solid var(--rule)}
+h1,h2,p{margin:0}
+h1{font-size:19px;letter-spacing:-.4px;font-weight:650}
+h2{font-size:17px;font-weight:650}
+p{line-height:1.55}
+.logo{margin-right:3px}
+.sub{font-size:12px;color:var(--muted);margin-top:2px}
+.grow{flex:1}
+button,input,select{font:inherit;color:inherit;background:transparent;border:none}
+button,select{cursor:pointer;border-radius:6px;min-height:36px;font-size:13px;font-weight:550;padding:0 10px;justify-content:center;gap:7px}
+button:hover,select:hover,.row:hover{background:#e8eff0}
+button:active{transform:translateY(1px)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--accent)}
+button[aria-pressed=true],.row.active{background:var(--pale);color:#006454}
+button.primary{color:white;background:var(--accent)}
+button.primary:hover{background:#005e50}
+button.border{border:1px solid var(--rule);background:white}
+button.border:hover{border-color:var(--muted)}
+svg{flex:none}
+.icon{padding:0;width:36px}
+main{display:flex;height:calc(100% - var(--head))}
+aside{width:clamp(282px,23vw,358px);display:flex;flex-direction:column;background:var(--paper);border-right:1px solid var(--rule)}
+.line{padding:14px 14px 8px 18px;gap:4px}
+#all{color:#007361;padding:0 6px}
+#size{font-size:12px;color:var(--muted);font-weight:500;margin-left:4px}
+.search{display:flex;align-items:center;margin:0 15px 13px;background:#fff;border:1px solid #ccd7db;border-radius:7px;padding:0 10px;color:var(--muted)}
+.search:focus-within{border-color:var(--accent)}
+input{padding:10px;width:100%;font-size:13px;color:var(--ink)}
+input:focus-visible{outline:none}
+#list{overflow:auto;scrollbar-width:thin;scrollbar-color:#b0c1c6 transparent;flex:1}
+.label{padding:7px 17px;font-size:11px;letter-spacing:.04em;font-weight:600;color:var(--muted);background:#eff3f4;border-block:1px solid var(--rule)}
+.label span{padding-left:12px}
+.row{border-bottom:1px solid #e4eaec;padding-right:6px;min-height:44px}
+.row button:hover{background:transparent}
+.row button.eye:hover{color:var(--accent);background:#d8ece6}
+.row.dim{color:#77858b}
+.row .item{flex:1;min-width:0;padding:9px 5px 9px 17px;text-align:left;justify-content:flex-start;font-weight:500;gap:9px}
+.id{font:13px Consolas,monospace;color:var(--muted);min-width:24px}
+.dot{width:10px;height:10px;flex-shrink:0;border-radius:50%;border:1px solid #16202725}
+.name{line-height:1.35;overflow-wrap:anywhere;flex:1}
+.quantity{color:var(--muted);font-size:11px}
+.eye{color:var(--muted);flex-shrink:0}
+.row.active .name{font-weight:650}
+#summary{padding:13px 17px;border-top:1px solid var(--rule);font-size:12px;color:var(--muted)}
+section{position:relative;overflow:hidden;flex:1;background:radial-gradient(ellipse at 45% 45%,#fff 0%,#e8eff1 78%,#e0e9ed)}
+canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+canvas.move{cursor:move}
+canvas:active{cursor:grabbing}
+.tools,.chip{position:absolute;background:#ffffffef;border:1px solid #d5dfe2;box-shadow:0 2px 6px #1a34450d,0 6px 24px #1a344506;border-radius:9px;padding:4px;gap:2px}
+.vr{height:20px;width:1px;background:var(--rule);margin:0 4px}
+#views{top:16px;left:18px}
+select{max-width:146px;padding:0 4px;outline-offset:0}
+#zoom{bottom:51px;left:50%;transform:translateX(-50%)}
+#cube{position:absolute;right:13px;top:11px;pointer-events:none}
+#scale{position:absolute;left:20px;bottom:57px;font-size:12px;color:var(--muted);text-align:center;pointer-events:none}
+#bar{height:7px;border:1px solid var(--muted);border-top:0;margin-top:3px}
+footer{position:absolute;bottom:0;left:0;right:0;min-height:34px;background:#f8fbfbcd;border-top:1px solid #d5dfe2;padding:0 17px;color:var(--muted);font-size:12px;gap:18px}
+footer b{font-weight:600}
+#selection{left:50%;transform:translateX(-50%);top:76px;padding:4px 5px 4px 14px;max-width:95%;width:max-content}
+#sel{font-size:13px;font-weight:600;margin-right:10px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#boot{position:absolute;top:45%;text-align:center;width:100%;padding:20px;color:var(--muted)}
+dialog{border:none;border-radius:14px;color:var(--ink);padding:24px;max-width:min(490px,92vw);box-shadow:0 14px 80px #10212240}
+dialog::backdrop{background:#1e303661}
+dialog .line{padding:0}
+dt{font-weight:650;margin-top:14px}
+dd{margin:3px 0;color:var(--muted);line-height:1.5}
+[hidden]{display:none!important}
+@media(max-width:1130px){footer .extra{display:none}#scale{bottom:109px}}
+@media(max-width:850px){
+aside{position:absolute;inset:var(--head) auto 0 0;z-index:3;box-shadow:12px 0 20px #132f4014;width:min(84vw,340px)}
+#screen{position:absolute;inset:var(--head) 0 0;z-index:2;background:#1233}
+header{gap:4px;padding:0 10px}
+header .caption{display:none}
+}
+@media(max-width:610px){
+:root{--head:64px}
+h1{font-size:15px;letter-spacing:-.3px}.sub{font-size:11px}.logo{width:30px}
+#views{left:9px;top:10px}#cube{width:74px;right:3px;top:4px}
+#zoom{bottom:46px}#scale{bottom:106px;left:14px}
+footer{font-size:11px;justify-content:center}footer span:not(:last-child){display:none}
+#selection{top:89px}#selection .caption{display:none}
+#spec{display:none}
+}
+@media(max-height:500px){footer,#scale,#cube{display:none}#zoom{bottom:8px}#selection{top:68px}}
+</style>
+<body>
+<header>
+<svg class="logo" width="40" height="40" viewBox="-20 -20 40 40" aria-hidden="true">
+<circle r="19" fill="#007666"/><g fill="none" stroke="#fff"><circle r="13.5" stroke-width="1.7"/><circle r="4" stroke-width="2"/><path id="spoke" d="M4,0 Q11,0 12,6" stroke-width="2.1"/><use href="#spoke" transform="rotate(60)"/><use href="#spoke" transform="rotate(120)"/><use href="#spoke" transform="rotate(180)"/><use href="#spoke" transform="rotate(240)"/><use href="#spoke" transform="rotate(300)"/></g></svg>
+<div class="grow"><h1>Gamma-Stirlingmotor</h1><p class="sub">G 30 &nbsp; / &nbsp; 3D-Baugruppe</p></div>
+<button id="panel" data-i="list" aria-pressed="true" title="Teileliste umschalten"><span class="caption">Teileliste</span></button>
+<button id="reset" data-i="reset" title="Ausgangsansicht wiederherstellen (R)" class="border"><span class="caption">Zurücksetzen</span></button>
+<button id="help" class="icon" data-i="help" title="Bedienung"></button>
+</header>
+<main>
+<div id="screen" hidden></div>
+<aside>
+<div class="line"><h2>Teileliste <span id="size"></span></h2><span class="grow"></span><button id="all" title="Gesamte Baugruppe einpassen">Alle zeigen</button></div>
+<label class="search" data-i="search"><input type="search" id="query" placeholder="Position oder Name" aria-label="Teile suchen"></label>
+<div class="label">POS. <span class="grow">BEZEICHNUNG</span> STK.</div>
+<div id="list"></div>
+<div id="summary"></div>
+</aside>
+<section>
+<canvas aria-label="3D-Ansicht der Baugruppe"></canvas>
+<div id="boot">Geometrie wird geladen … <noscript>Bitte JavaScript aktivieren.</noscript></div>
+<div id="views" class="tools">
+<select id="view" aria-label="Blickrichtung">
+<option value="start">Schräg vorn</option><option value="rear">Schräg hinten</option><option value="front">Vorne</option><option value="back">Hinten</option><option value="left">Links</option><option value="right">Rechts</option><option value="top">Oben</option><option value="bottom">Unten</option><option hidden value="free">Frei gedreht</option>
+</select>
+<div class="vr"></div>
+<button id="spin" data-i="orbit" class="icon" aria-pressed="true" title="Drehen"></button>
+<button id="pan" data-i="pan" class="icon" aria-pressed="false" title="Verschieben"></button>
+</div>
+<svg id="cube" width="101" height="101" viewBox="-50 -50 100 100" aria-label="Achsrichtung"></svg>
+<div id="selection" class="chip" hidden>
+<span id="sel"></span>
+<button id="solo" data-i="focus" class="primary" title="Nur diese Position zeigen (I)"><span class="caption">Isolieren</span></button>
+<button id="hide" data-i="off" title="Auswahl ausblenden (H)"><span class="caption">Ausblenden</span></button>
+<button id="deselect" data-i="x" class="icon" title="Auswahl aufheben (Esc)"></button>
+</div>
+<div id="scale"><span id="unit"></span><div id="bar"></div></div>
+<div id="zoom" class="tools">
+<button id="minus" data-i="minus" class="icon" title="Verkleinern (−)"></button>
+<button id="fit" data-i="focus" title="Sichtbare Teile einpassen (F)">Einpassen</button>
+<button id="plus" data-i="plus" class="icon" title="Vergrößern (+)"></button>
+</div>
+<footer><span><b>Ziehen</b> <span id="mode">dreht</span></span><span><b>Rechts ziehen</b> verschiebt</span><span class="extra"><b>Mausrad</b> zoomt</span><span class="grow"></span><span id="info"></span></footer>
+</section>
+</main>
+<dialog>
+<div class="line"><h2 class="grow">Bedienung</h2><button class="icon" data-i="x" id="close" title="Schließen"></button></div>
+<dl>
+<dt>Ansicht bewegen</dt><dd>Ziehen dreht das Modell. Rechts ziehen oder Umschalt + Ziehen verschiebt es. Das Mausrad zoomt am Zeiger. Auf dem Touchscreen mit zwei Fingern zoomen und verschieben.</dd>
+<dt>Teile untersuchen</dt><dd>Ein Klick im Modell oder auf den Namen markiert alle Exemplare der Position. I isoliert sie, H blendet sie aus. Esc hebt die Auswahl auf. Die Augensymbole schalten die Sichtbarkeit um.</dd>
+<dt>Zur Übersicht zurückkehren</dt><dd>F passt alle sichtbaren Teile ein. „Alle zeigen“ behält die Blickrichtung bei. R stellt die Ausgangsansicht wieder her.</dd>
+<dt>Darstellung</dt><dd>Orthografische Projektion, Maße in mm. Die Außenmaße unten gelten für die gesamte Baugruppe in der dargestellten Kurbelstellung. Für die Fertigung gelten Zeichnungen und STEP-Dateien.</dd>
+</dl>
+</dialog>
+<script>/*JS*/</script>
+</body></html>
