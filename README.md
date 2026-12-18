@@ -1,4 +1,4 @@
-# G 30 · Gamma-Stirlingmotor
+# stirlingmotor · G 30 Gamma-Stirlingmotor
 
 [Startseite](output/Start.html) · [Komplettpaket](G30-Bauvorlage.zip) · [Offline-WebViewer](output/WebViewer.html)
 

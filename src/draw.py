@@ -21,7 +21,7 @@ F=((0,-1,0),X);T=(Z,X);E=(X,Y);I=((.58,-1,.64),(1,.58,0));L=((-1,0,0),(0,-1,0))
 ink='#132f3d';blue='#116e77';gray='#507186';pale='#edf4f6';red='#b54323';white='#ffffff';muted='#a3b6be'
 def start(name):
  global c
- c=canvas.Canvas('output/pdf/G30-'+name+'.pdf',pagesize=(420*mm,297*mm));c.setTitle('G 30  /  '+name);c.setAuthor('Constructions')
+ c=canvas.Canvas('output/pdf/G30-'+name+'.pdf',pagesize=(420*mm,297*mm));c.setTitle('G 30  /  '+name);c.setAuthor('stirlingmotor')
 def line(x,y,u,v,col=ink,w=.28,dash=None):
  c.setLineWidth(w);c.setStrokeColor(HexColor(col));c.setDash(dash or []);c.line(x,y,u,v)
 def rect(x,y,w,h,col):
@@ -39,7 +39,7 @@ def head(no,title,cat='FERTIGUNG',note='Maße in mm   /   Bezugstemperatur 20 °
  txt(41,266,title,8.2,ink,True)
  txt(407,268,no,10,red,True,'r')
  line(12,260,408,260,ink,.5);line(12,19,408,19,ink,.4)
- txt(12,11,'CONSTRUCTIONS    /    REV. A',3.3,blue,True);txt(80,11,note,3.3,gray)
+ txt(12,11,'STIRLINGMOTOR    /    REV. A',3.3,blue,True);txt(80,11,note,3.3,gray)
  txt(408,11,'PROTOTYP   •   LAUFNACHWEIS OFFEN',3.3,red,True,'r')
  c.bookmarkPage(no);c.addOutlineEntry(no+'   '+title,no)
 def project(s,view,hidden=False):

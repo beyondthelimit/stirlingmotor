@@ -50,7 +50,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}td{padding:7px 10px;ver
 .links{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0}.links a{background:#edf4f6;padding:10px 15px;text-decoration:none;border-radius:4px}.links a:first-child{background:#076c64;color:white}
 @media print{body{font-size:10pt;background:white}nav,.links{display:none}article,header{padding:0;break-before:page;overflow:visible}table{font-size:8pt}h2,h3,h4{break-after:avoid}tr{break-inside:avoid}a{color:inherit}}
 </style><main><nav><a href="#start">G 30</a><a href="#teile">Stückliste</a><a href="#pruefen">Prüfbericht</a><a href="#auslegung">Auslegung</a><a href="#brenner">Brenner &amp; Sicherheit</a></nav>
-<header id="start"><small>CONSTRUCTIONS &nbsp; / &nbsp; PROTOTYP A</small>
+<header id="start"><small>STIRLINGMOTOR &nbsp; / &nbsp; PROTOTYP A</small>
 <h1>Gamma-Stirlingmotor</h1>
 <p>290 × 150 × 136 mm &nbsp; · &nbsp; 42 Teile &nbsp; · &nbsp; 27 Positionen &nbsp; · &nbsp; 90° Phasenversatz</p>
 <div class="links"><a href="WebViewer.html">3D-Modell öffnen ↗</a><a href="WebViewer.html#demo">Funktionsdemo ▶</a><a href="pdf/G30-Montage.pdf">Montage · PDF</a><a href="pdf/G30-Fertigung.pdf">Fertigung · PDF</a><a href="STEP/G30-00.step">Baugruppe · STEP</a></div>
